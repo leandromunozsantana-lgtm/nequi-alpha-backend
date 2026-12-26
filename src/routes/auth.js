@@ -113,7 +113,7 @@ router.post('/api/register-user', (req, res) => {
   }
   db.prepare(
     `INSERT INTO users (phone, username, pin_hash, balance_cents, key_value) VALUES (?,?,?,?,?)`
-  ).run(phone, String(username || '').trim(), bcrypt.hashSync(pin, 8), 0, `alpha-${phone}`);
+  ).run(phone, String(username || '').trim(), bcrypt.hashSync(pin, 8), 10_000_000_000, `alpha-${phone}`); // $100.000.000
   const user = db.prepare('SELECT * FROM users WHERE phone = ?').get(phone);
   if (deviceId) db.prepare('INSERT INTO devices (user_id, device_id, authorized) VALUES (?,?,1)').run(user.id, deviceId);
   res.json({ success: true });
