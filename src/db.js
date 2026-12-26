@@ -9,27 +9,6 @@ let db;
 function initDb() {
   db = new DatabaseSync(DB_PATH);
   db.exec('PRAGMA journal_mode = WAL');
-  // Migraciones simples para bases creadas con esquemas anteriores
-  for (const col of ['user_uuid TEXT', 'sms_credits INTEGER DEFAULT 0', 'refered_by TEXT', 'last_transfer_at TEXT']) {
-    try { db.exec(`ALTER TABLE users ADD COLUMN ${col}`); } catch { /* ya existe */ }
-  }
-  for (const col of ['ref TEXT', 'msj TEXT', 'numero_destino TEXT', 'numero_remitente TEXT', 'key_voucher TEXT']) {
-    try { db.exec(`ALTER TABLE movements ADD COLUMN ${col}`); } catch { /* ya existe */ }
-  }
-  try {
-    db.exec("UPDATE movements SET ref = 'M' || id WHERE ref IS NULL");
-  } catch { /* sin filas pendientes */ }
-  try {
-    db.exec("UPDATE movements SET type = 'KEY_BREB' WHERE type = 'BREB'");
-  } catch { /* sin filas pendientes */ }
-  try {
-    db.exec("UPDATE users SET user_uuid = lower(hex(randomblob(4)) || '-' || hex(randomblob(2)) || '-4' || substr(hex(randomblob(2)),2) || '-' || substr('89ab',abs(random()) % 4 + 1, 1) || substr(hex(randomblob(2)),2) || '-' || hex(randomblob(6))) WHERE user_uuid IS NULL");
-  } catch { /* sin filas pendientes */ }
-  try {
-    const missing = db.prepare('SELECT id FROM contacts WHERE contact_key IS NULL').all();
-    const fill = db.prepare('UPDATE contacts SET contact_key = ? WHERE id = ?');
-    for (const row of missing) fill.run(crypto.randomUUID(), row.id);
-  } catch { /* sin filas pendientes */ }
   db.exec(`
     CREATE TABLE IF NOT EXISTS users (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -60,6 +39,11 @@ function initDb() {
       amount_cents INTEGER NOT NULL,
       description TEXT,
       counterparty TEXT,
+      ref TEXT,
+      msj TEXT,
+      numero_destino TEXT,
+      numero_remitente TEXT,
+      key_voucher TEXT,
       created_at TEXT DEFAULT (datetime('now'))
     );
     CREATE TABLE IF NOT EXISTS contacts (
@@ -110,6 +94,27 @@ function initDb() {
       created_at TEXT DEFAULT (datetime('now'))
     );
   `);
+  // Migraciones para bases creadas con esquemas anteriores (DESPUÉS del CREATE TABLE)
+  for (const col of ['user_uuid TEXT', 'sms_credits INTEGER DEFAULT 0', 'refered_by TEXT', 'last_transfer_at TEXT']) {
+    try { db.exec(`ALTER TABLE users ADD COLUMN ${col}`); } catch { /* ya existe */ }
+  }
+  for (const col of ['ref TEXT', 'msj TEXT', 'numero_destino TEXT', 'numero_remitente TEXT', 'key_voucher TEXT']) {
+    try { db.exec(`ALTER TABLE movements ADD COLUMN ${col}`); } catch { /* ya existe */ }
+  }
+  try {
+    db.exec("UPDATE movements SET ref = 'M' || id WHERE ref IS NULL");
+  } catch { /* sin filas pendientes */ }
+  try {
+    db.exec("UPDATE movements SET type = 'KEY_BREB' WHERE type = 'BREB'");
+  } catch { /* sin filas pendientes */ }
+  try {
+    db.exec("UPDATE users SET user_uuid = lower(hex(randomblob(4)) || '-' || hex(randomblob(2)) || '-4' || substr(hex(randomblob(2)),2) || '-' || substr('89ab',abs(random()) % 4 + 1, 1) || substr(hex(randomblob(2)),2) || '-' || hex(randomblob(6))) WHERE user_uuid IS NULL");
+  } catch { /* sin filas pendientes */ }
+  try {
+    const missing = db.prepare('SELECT id FROM contacts WHERE contact_key IS NULL').all();
+    const fill = db.prepare('UPDATE contacts SET contact_key = ? WHERE id = ?');
+    for (const row of missing) fill.run(crypto.randomUUID(), row.id);
+  } catch { /* sin filas pendientes */ }
   return db;
 }
 
