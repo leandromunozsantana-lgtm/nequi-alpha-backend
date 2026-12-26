@@ -1,0 +1,26 @@
+{
+  "resolve_unregistered": {
+    "status": 200,
+    "body": "{\"manual_required\":false,\"name\":\"test\",\"nombre_completo\":\"test\",\"ok\":true,\"phone_number\":\"3000000000\",\"real_names_active\":false,\"resolved\":true,\"source\":\"victimas\",\"success\":true}\n"
+  },
+  "resolve_self": {
+    "status": 200,
+    "body": "{\"manual_required\":true,\"ok\":false,\"phone_number\":\"3992233222\",\"real_names_active\":false,\"resolved\":false,\"success\":true}\n"
+  },
+  "transfer_unregistered": {
+    "status": 200,
+    "body": "{\"amount\":100,\"balance_available\":4898,\"balance_reserve\":0,\"blocking\":{\"enabled\":false,\"scheduled\":false},\"fecha\":\"26 de diciembre de 2026 a las 12:27 a. m.\",\"mensaje\":\"prueba mapeo\",\"numeronequi\":\"3000000000\",\"numeroremitente\":\"3992233222\",\"qr_data\":\"c2lnbmF0dXJlRGV0YWlsOi0yNDE5MDM4Ng==\",\"recipient\":\"Test No Registrado\",\"recipient_formatted\":\"Test No\",\"refer\":\"M24190386\",\"sms\":{\"remaining\":0,\"sent\":false,\"skip_reason\":\"sin créditos sms\"},\"success\":true,\"texto\":\"Disponible\"}\n"
+  },
+  "transfer_self": {
+    "status": 429,
+    "body": "{\"detail\":\"Debes esperar 20 segundos antes de hacer otra transacción\",\"success\":false}\n"
+  },
+  "balance_after": {
+    "status": 200,
+    "body": "{\"balance_available\":4898,\"balance_reserve\":0,\"cached_in_redis\":true}\n"
+  },
+  "movements": {
+    "status": 200,
+    "body": "{\"message\":\"OK\",\"movements\":[{\"MVALUE\":\"M26188378\",\"amount\":\"1\",\"date_ms\":1798257033504,\"id\":\"M26188378\",\"isQrPayment\":false,\"iskeybreb\":false,\"mvalue\":\"M26188378\",\"name\":\"test\",\"qr_data\":\"c2lnbmF0dXJlRGV0YWlsOi0yNjE4ODM3OA==\",\"type\":\"NEQUI\"},{\"MVALUE\":\"M11434249\",\"amount\":\"1\",\"date_ms\":1798225885233,\"id\":\"M11434249\",\"isQrPayment\":false,\"iskeybreb\":false,\"mvalue\":\"M11434249\",\"name\":\"test\",\"qr_data\":\"c2lnbmF0dXJlRGV0YWlsOi0xMTQzNDI0OQ==\",\"type\":\"NEQUI\"}],\"success\":true}\n"
+  }
+}

@@ -1,0 +1,970 @@
+{
+  "base": "https://api.nequialpha.com",
+  "phone": "3992233222",
+  "login": {
+    "status": 200,
+    "ms": 751,
+    "body": {
+      "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwaG9uZSI6IjM5OTIyMzMyMjIiLCJzY29wZSI6ImFwcCIsImlzcyI6Im5lcXVpLWFscGhhLXYzIiwic3ViIjoiYWQ1M2I1MDYtMTFmMy00NmZmLTk0OWEtMjMyMjJjMDVkMDIxIiwiZXhwIjoxNzk4ODY5OTgxLCJpYXQiOjE3OTgyNjUxODEsImp0aSI6Ijc2MDdkNzk1LWQ4NmUtNGY5Yy1iMzQxLWMxYjMxNDRhYTYwMCJ9.21rVJRIAHK8Qz_5rfaMjLd5QL_T4otux1MqON6sIidw",
+      "account_type": "deposit",
+      "balance_available": 4548,
+      "balance_reserve": 0,
+      "phone_number": "3992233222",
+      "security_configured": true,
+      "token_type": "Bearer",
+      "username": "test"
+    }
+  },
+  "endpoints": {
+    "WALLET_BALANCE": {
+      "method": "GET",
+      "path": "/v1/wallet/balance",
+      "status": 200,
+      "ms": 365,
+      "body": {
+        "balance_available": 4998,
+        "balance_reserve": 0,
+        "cached_in_redis": true
+      }
+    },
+    "PROFILE_ME": {
+      "method": "GET",
+      "path": "/v1/profile",
+      "status": 200,
+      "ms": 361,
+      "body": {
+        "account_status": "active",
+        "account_type": "deposit",
+        "id": "ad53b506-11f3-46ff-949a-23222c05d021",
+        "phone_number": "3992233222",
+        "real_names_entitled": false,
+        "real_names_on": false,
+        "security_configured": true,
+        "sms_credits": 0,
+        "sms_on": false,
+        "username": "test"
+      }
+    },
+    "PROFILE_FEATURES": {
+      "method": "GET",
+      "path": "/v1/profile/features",
+      "status": 200,
+      "ms": 341,
+      "body": {
+        "nequi_blocking": {
+          "success": true,
+          "linked": false,
+          "pending_link": false,
+          "auto_block_enabled": false,
+          "alpha_phone": "3992233222",
+          "blocking_subscription_active": false,
+          "blocking_remaining_seconds": 0,
+          "message": "OK"
+        },
+        "real_names_entitled": false,
+        "real_names_on": false,
+        "sms_credits": 0,
+        "sms_on": false,
+        "success": true
+      }
+    },
+    "CLIENT_USER_PROFILE": {
+      "method": "GET",
+      "path": "/api/client/user-profile",
+      "status": 200,
+      "ms": 332,
+      "body": {
+        "account_status": "active",
+        "account_type": "deposit",
+        "balance_available": 4998,
+        "balance_reserve": 0,
+        "has_inbox_notifications": true,
+        "id": "ad53b506-11f3-46ff-949a-23222c05d021",
+        "phone_number": "3992233222",
+        "real_names_entitled": false,
+        "real_names_on": false,
+        "refered_by": "",
+        "security_configured": true,
+        "sms_credits": 0,
+        "sms_on": false,
+        "success": true,
+        "username": "test"
+      }
+    },
+    "CLIENT_HOME_BOOTSTRAP": {
+      "method": "GET",
+      "path": "/api/client/home-bootstrap",
+      "status": 200,
+      "ms": 320,
+      "body": {
+        "banners": [
+          {
+            "bannerColor": "guanabana",
+            "content": "creditsDefault",
+            "description": "Actualiza tu app y activala",
+            "imageFile": "mini-credits.png",
+            "imageUrl": "https://d2h8mw9o0yzvm3.cloudfront.net/1596231808/assets/13259cffbe484f9a94967af5ee5f3ffb.png",
+            "link": "nequi://goto/credits",
+            "linkText": "Hazlo aquí",
+            "pos": 0,
+            "title": "Tu iPhone ahora es tu tarjeta",
+            "typeBanner": "filled"
+          },
+          {
+            "bannerColor": "guanabana",
+            "content": "businessInfoDefault",
+            "description": "Cobra fácil, visualiza tus pagos y vende más",
+            "imageFile": "mini-business.png",
+            "link": "nequi://goto/businessInfo",
+            "linkText": "Registrarme",
+            "pos": 1,
+            "title": "App Nequi Negocios",
+            "typeBanner": "filled"
+          },
+          {
+            "bannerColor": "guanabana",
+            "content": "foreignCurrencyDefault",
+            "description": "Rápido y seguro directo a tu Nequi",
+            "imageFile": "mini-foreign.png",
+            "link": "nequi://goto/foreignCurrency",
+            "linkText": "Conocer más",
+            "pos": 2,
+            "title": "Plata de otros países",
+            "typeBanner": "filled"
+          }
+        ],
+        "favoritos": [
+          {
+            "id": "mi_negocio",
+            "item": "mi_negocio",
+            "name": "App Nequi Negocios",
+            "pos": 1,
+            "url": "https://app.nequialpha.com",
+            "url_image": "https://api.nequialpha.com/media/items/negocio.svg"
+          },
+          {
+            "id": "tigo",
+            "item": "tigo",
+            "name": "Tigo",
+            "pos": 2,
+            "url": "https://app.nequialpha.com",
+            "url_image": "https://api.nequialpha.com/media/items/logo-tigo.svg"
+          },
+          {
+            "id": "vZAkrMO9onmeVRLxiaZC",
+            "item": "vZAkrMO9onmeVRLxiaZC",
+            "name": "Claro",
+            "pos": 3,
+            "url": "https://app.nequialpha.com",
+            "url_image": "https://api.nequialpha.com/media/items/Claro.png"
+          },
+          {
+            "id": "tienda_virtual",
+            "item": "tienda_virtual",
+            "name": "Tienda \nvirtual",
+            "pos": 4,
+            "url": "https://app.nequialpha.com",
+            "url_image": "https://api.nequialpha.com/media/items/Tienda_virtual.png"
+          },
+          {
+            "id": "bre-b",
+            "item": "bre-b",
+            "name": "Bre-B",
+            "pos": 5,
+            "url": "https://app.nequialpha.com",
+            "url_image": "https://api.nequialpha.com/media/items/logo-bre-b.svg"
+          }
+        ],
+        "message": "OK",
+        "profile": {
+          "account_status": "active",
+          "account_type": "deposit",
+          "balance_available": 4998,
+          "balance_reserve": 0,
+          "has_inbox_notifications": true,
+          "id": "ad53b506-11f3-46ff-949a-23222c05d021",
+          "phone_number": "3992233222",
+          "real_names_entitled": false,
+          "real_names_on": false,
+          "refered_by": "",
+          "security_configured": true,
+          "sms_credits": 0,
+          "sms_on": false,
+          "success": true,
+          "username": "test"
+        },
+        "success": true,
+        "sugeridos": [
+          {
+            "id": "mi_negocio",
+            "item": "mi_negocio",
+            "name": "App Nequi Negocios",
+            "pos": 1,
+            "url": "https://app.nequialpha.com",
+            "url_image": "https://api.nequialpha.com/media/items/negocio.svg"
+          },
+          {
+            "id": "tigo",
+            "item": "tigo",
+            "name": "Tigo",
+            "pos": 2,
+            "url": "https://app.nequialpha.com",
+            "url_image": "https://api.nequialpha.com/media/items/logo-tigo.svg"
+          },
+          {
+            "id": "vZAkrMO9onmeVRLxiaZC",
+            "item": "vZAkrMO9onmeVRLxiaZC",
+            "name": "Claro",
+            "pos": 3,
+            "url": "https://app.nequialpha.com",
+            "url_image": "https://api.nequialpha.com/media/items/Claro.png"
+          },
+          {
+            "id": "tienda_virtual",
+            "item": "tienda_virtual",
+            "name": "Tienda \nvirtual",
+            "pos": 4,
+            "url": "https://app.nequialpha.com",
+            "url_image": "https://api.nequialpha.com/media/items/Tienda_virtual.png"
+          },
+          {
+            "id": "bre-b",
+            "item": "bre-b",
+            "name": "Bre-B",
+            "pos": 5,
+            "url": "https://app.nequialpha.com",
+            "url_image": "https://api.nequialpha.com/media/items/logo-bre-b.svg"
+          },
+          {
+            "id": "credits",
+            "item": "credits",
+            "name": "Creditos",
+            "pos": 6,
+            "url": "https://app.nequialpha.com",
+            "url_image": "https://api.nequialpha.com/media/items/credits.svg"
+          }
+        ]
+      }
+    },
+    "CLIENT_APP_CONFIG": {
+      "method": "GET",
+      "path": "/api/client/app-config",
+      "status": 200,
+      "ms": 304,
+      "body": {
+        "config": {
+          "transfer_saldo_alpha_enabled": false
+        },
+        "message": "OK",
+        "success": true
+      }
+    },
+    "CLIENT_SUGERIDOS": {
+      "method": "GET",
+      "path": "/v1/content/home-sugeridos",
+      "status": 200,
+      "ms": 257,
+      "body": {
+        "success": true,
+        "sugeridos": [
+          {
+            "id": "mi_negocio",
+            "item": "mi_negocio",
+            "pos": 1,
+            "name": "App Nequi Negocios",
+            "url_image": "https://api.nequialpha.com/media/items/negocio.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "tigo",
+            "item": "tigo",
+            "pos": 2,
+            "name": "Tigo",
+            "url_image": "https://api.nequialpha.com/media/items/logo-tigo.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "vZAkrMO9onmeVRLxiaZC",
+            "item": "vZAkrMO9onmeVRLxiaZC",
+            "pos": 3,
+            "name": "Claro",
+            "url_image": "https://api.nequialpha.com/media/items/Claro.png",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "tienda_virtual",
+            "item": "tienda_virtual",
+            "pos": 4,
+            "name": "Tienda \nvirtual",
+            "url_image": "https://api.nequialpha.com/media/items/Tienda_virtual.png",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "bre-b",
+            "item": "bre-b",
+            "pos": 5,
+            "name": "Bre-B",
+            "url_image": "https://api.nequialpha.com/media/items/logo-bre-b.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "credits",
+            "item": "credits",
+            "pos": 6,
+            "name": "Creditos",
+            "url_image": "https://api.nequialpha.com/media/items/credits.svg",
+            "url": "https://app.nequialpha.com"
+          }
+        ]
+      }
+    },
+    "CLIENT_FAVORITES": {
+      "method": "GET",
+      "path": "/api/client/favorites",
+      "status": 200,
+      "ms": 339,
+      "body": {
+        "favoritos": [
+          {
+            "id": "mi_negocio",
+            "item": "mi_negocio",
+            "pos": 1,
+            "name": "App Nequi Negocios",
+            "url_image": "https://api.nequialpha.com/media/items/negocio.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "tigo",
+            "item": "tigo",
+            "pos": 2,
+            "name": "Tigo",
+            "url_image": "https://api.nequialpha.com/media/items/logo-tigo.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "vZAkrMO9onmeVRLxiaZC",
+            "item": "vZAkrMO9onmeVRLxiaZC",
+            "pos": 3,
+            "name": "Claro",
+            "url_image": "https://api.nequialpha.com/media/items/Claro.png",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "tienda_virtual",
+            "item": "tienda_virtual",
+            "pos": 4,
+            "name": "Tienda \nvirtual",
+            "url_image": "https://api.nequialpha.com/media/items/Tienda_virtual.png",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "bre-b",
+            "item": "bre-b",
+            "pos": 5,
+            "name": "Bre-B",
+            "url_image": "https://api.nequialpha.com/media/items/logo-bre-b.svg",
+            "url": "https://app.nequialpha.com"
+          }
+        ],
+        "success": true
+      }
+    },
+    "CLIENT_ITEMS_CATALOG": {
+      "method": "GET",
+      "path": "/api/client/items-catalog",
+      "status": 200,
+      "ms": 331,
+      "body": {
+        "items": [
+          {
+            "id": "mi_negocio",
+            "item": "mi_negocio",
+            "pos": 1,
+            "name": "App Nequi Negocios",
+            "url_image": "https://api.nequialpha.com/media/items/negocio.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "tigo",
+            "item": "tigo",
+            "pos": 2,
+            "name": "Tigo",
+            "url_image": "https://api.nequialpha.com/media/items/logo-tigo.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "vZAkrMO9onmeVRLxiaZC",
+            "item": "vZAkrMO9onmeVRLxiaZC",
+            "pos": 3,
+            "name": "Claro",
+            "url_image": "https://api.nequialpha.com/media/items/Claro.png",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "tienda_virtual",
+            "item": "tienda_virtual",
+            "pos": 4,
+            "name": "Tienda \nvirtual",
+            "url_image": "https://api.nequialpha.com/media/items/Tienda_virtual.png",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "bre-b",
+            "item": "bre-b",
+            "pos": 5,
+            "name": "Bre-B",
+            "url_image": "https://api.nequialpha.com/media/items/logo-bre-b.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "credits",
+            "item": "credits",
+            "pos": 6,
+            "name": "Creditos",
+            "url_image": "https://api.nequialpha.com/media/items/credits.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "pocket",
+            "item": "pocket",
+            "pos": 99,
+            "name": "Bolsillos",
+            "url_image": "https://api.nequialpha.com/media/items/pocket.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "Bolsillos",
+            "item": "Bolsillos",
+            "pos": 99,
+            "name": "Bolsillos",
+            "url_image": "https://api.nequialpha.com/media/items/pocket.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "Colchón",
+            "item": "Colchón",
+            "pos": 99,
+            "name": "Colchón",
+            "url_image": "https://api.nequialpha.com/media/items/colchon.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "civica",
+            "item": "civica",
+            "pos": 99,
+            "name": "Cívica Metro",
+            "url_image": "https://api.nequialpha.com/media/items/civica.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "directv",
+            "item": "directv",
+            "pos": 99,
+            "name": "DirecTV GO",
+            "url_image": "https://api.nequialpha.com/media/items/directv.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "prepaid_energy",
+            "item": "prepaid_energy",
+            "pos": 99,
+            "name": "Energía prepago",
+            "url_image": "https://api.nequialpha.com/media/items/prepaidEnergy.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "enel",
+            "item": "enel",
+            "pos": 99,
+            "name": "Facturas Enel",
+            "url_image": "https://api.nequialpha.com/media/items/enel.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "Habla con tu plata",
+            "item": "Habla con tu plata",
+            "pos": 99,
+            "name": "Habla con tu plata",
+            "url_image": "https://api.nequialpha.com/media/items/2026.webp",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "netflix",
+            "item": "netflix",
+            "pos": 99,
+            "name": "Netflix",
+            "url_image": "https://api.nequialpha.com/media/items/netflix.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "asrxBdktsTILAmcnULAg",
+            "item": "asrxBdktsTILAmcnULAg",
+            "pos": 99,
+            "name": "Paga y gana",
+            "url_image": "https://api.nequialpha.com/media/items/Paga_y_gana.png",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "paypal",
+            "item": "paypal",
+            "pos": 99,
+            "name": "Paypal",
+            "url_image": "https://api.nequialpha.com/media/items/paypal.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "G7Atx7kbi6QamxyO1nSN",
+            "item": "G7Atx7kbi6QamxyO1nSN",
+            "pos": 99,
+            "name": "Procinal",
+            "url_image": "https://api.nequialpha.com/media/items/Procinal.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "QR_negocios",
+            "item": "QR_negocios",
+            "pos": 99,
+            "name": "QR Negocios",
+            "url_image": "https://api.nequialpha.com/media/items/undertakes.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "recharges",
+            "item": "recharges",
+            "pos": 99,
+            "name": "Recarga Celular",
+            "url_image": "https://api.nequialpha.com/media/items/rechargeCell.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "soat",
+            "item": "soat",
+            "pos": 99,
+            "name": "SOAT Digital",
+            "url_image": "https://api.nequialpha.com/media/items/soat-payment.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "public_services",
+            "item": "public_services",
+            "pos": 99,
+            "name": "Servicios Públicos",
+            "url_image": "https://api.nequialpha.com/media/items/publicServices.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "steam",
+            "item": "steam",
+            "pos": 99,
+            "name": "Steam",
+            "url_image": "https://api.nequialpha.com/media/items/steam.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "Tarjeta",
+            "item": "Tarjeta",
+            "pos": 99,
+            "name": "Tarjeta",
+            "url_image": "https://api.nequialpha.com/media/items/nequiPhysicalCard.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "Transfiya",
+            "item": "Transfiya",
+            "pos": 99,
+            "name": "Transfiya",
+            "url_image": "https://api.nequialpha.com/media/items/transfiya.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "transfiya",
+            "item": "transfiya",
+            "pos": 99,
+            "name": "Transfiya",
+            "url_image": "https://api.nequialpha.com/media/items/transfiya.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "2025",
+            "item": "2025",
+            "pos": 99,
+            "name": "Tu plata en 2025",
+            "url_image": "https://api.nequialpha.com/media/items/2025.png",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "Key",
+            "item": "Key",
+            "pos": 99,
+            "name": "Tus llaves",
+            "url_image": "https://api.nequialpha.com/media/items/key.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "Wom",
+            "item": "Wom",
+            "pos": 99,
+            "name": "WOM",
+            "url_image": "https://api.nequialpha.com/media/items/wom.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "Np9TtCPgsie7avMb4aHz",
+            "item": "Np9TtCPgsie7avMb4aHz",
+            "pos": 99,
+            "name": "Win Sports",
+            "url_image": "https://api.nequialpha.com/media/items/Win_Sports.svg",
+            "url": "https://app.nequialpha.com"
+          },
+          {
+            "id": "xbox",
+            "item": "xbox",
+            "pos": 99,
+            "name": "Xbox",
+            "url_image": "https://api.nequialpha.com/media/items/xbox.svg",
+            "url": "https://app.nequialpha.com"
+          }
+        ],
+        "success": true
+      }
+    },
+    "CLIENT_INBOX": {
+      "method": "GET",
+      "path": "/api/client/inbox",
+      "status": 200,
+      "ms": 312,
+      "body": {
+        "message": "OK",
+        "messages": [
+          {
+            "description": "Únete a nuestra comunidad en Telegram y comparte tu experiencia y aporta ideas para el desarrollador 😁. presiona aquí.",
+            "id": "Comunidad de Telegram",
+            "title": "Comunidad de Telegram",
+            "url": "https://t.me/NequiAlphaChat",
+            "url_image": "https://api.nequialpha.com/media/inbox/3840px-Telegram_logo.svg.png"
+          },
+          {
+            "description": "También tenemos clon de  Bancolombia\n Presiona aquí para descargarla",
+            "id": "Bancolombia Alpha",
+            "title": "Bancolombia Alpha",
+            "url": "https://ban.nequimod.com",
+            "url_image": "https://api.nequialpha.com/media/inbox/images.png"
+          },
+          {
+            "description": "Clon de DaviPlata saca nombres reales , genera cualquier comprobante de daviplata",
+            "id": "aIS0pCDfBgK84estuZpw",
+            "title": "Aplicación DaviPlata Alpha",
+            "url": "https://app.davialpha.com",
+            "url_image": "https://api.nequialpha.com/media/inbox/icon.jpeg"
+          }
+        ],
+        "success": true
+      }
+    },
+    "V3_CONTACTS_SAVED": {
+      "method": "GET",
+      "path": "/v1/contacts/saved",
+      "status": 200,
+      "ms": 280,
+      "body": {
+        "llaves": [],
+        "message": "OK",
+        "success": true,
+        "victimas": [
+          {
+            "key": "35e5e2d2-8813-4629-bf4d-88048107f2c0",
+            "nombre": "test",
+            "numero": "3000000000",
+            "timestamp": 1798262107839
+          }
+        ]
+      }
+    },
+    "V3_MOVEMENTS": {
+      "method": "GET",
+      "path": "/v1/movements?limit=3",
+      "status": 200,
+      "ms": 270,
+      "body": {
+        "message": "OK",
+        "movements": [
+          {
+            "MVALUE": "M26188378",
+            "amount": "1",
+            "date_ms": 1798257033504,
+            "id": "M26188378",
+            "isQrPayment": false,
+            "iskeybreb": false,
+            "mvalue": "M26188378",
+            "name": "test",
+            "qr_data": "c2lnbmF0dXJlRGV0YWlsOi0yNjE4ODM3OA==",
+            "type": "NEQUI"
+          },
+          {
+            "MVALUE": "M11434249",
+            "amount": "1",
+            "date_ms": 1798225885233,
+            "id": "M11434249",
+            "isQrPayment": false,
+            "iskeybreb": false,
+            "mvalue": "M11434249",
+            "name": "test",
+            "qr_data": "c2lnbmF0dXJlRGV0YWlsOi0xMTQzNDI0OQ==",
+            "type": "NEQUI"
+          }
+        ],
+        "success": true
+      }
+    },
+    "V3_MOVEMENTS_INCOMING": {
+      "method": "GET",
+      "path": "/v1/movements/incoming",
+      "status": 404,
+      "ms": 299,
+      "body": {
+        "message": "No se encontró el movimiento con ID/mvalue: incoming",
+        "success": false
+      }
+    },
+    "NEQUI_BLOCKING_STATUS": {
+      "method": "GET",
+      "path": "/api/client/nequi-blocking/status",
+      "status": 404,
+      "ms": 265,
+      "body": "404 page not found\n"
+    },
+    "SHARED_APP_RECHARGED_COUNT": {
+      "method": "GET",
+      "path": "/v1/shared-app/recharged-count",
+      "status": 200,
+      "ms": 615,
+      "body": {
+        "success": true,
+        "recharged_count": 0,
+        "show_referral_code_button": true,
+        "referrer_pending_warning": false,
+        "referrer_phone": null,
+        "referido_pending_announcement": false,
+        "referido_phone_pending": null
+      }
+    },
+    "USER_STATS": {
+      "method": "GET",
+      "path": "/api/stats/users",
+      "status": 200,
+      "ms": 283,
+      "body": {
+        "downloads": 214857,
+        "online_users": 11,
+        "success": true,
+        "total_users": 35259
+      }
+    },
+    "NEQUI_PROMOS": {
+      "method": "GET",
+      "path": "/api/promos/nequi",
+      "status": 200,
+      "ms": 272,
+      "body": {
+        "promos": [
+          {
+            "id": "XYjb5PY400KcVHHEbmaf",
+            "name": "COMBO FULL ⚡️",
+            "description": "100 NOTIFICACIONES , 12 MILLONES EN SALDO , Y NOMBRES REALES POR 1 MES 👑 POR SOLO  150K",
+            "client_value": 150000,
+            "saldo": 12000000,
+            "sms": 100,
+            "includes_real_names": true,
+            "real_names_duration_days": 30
+          }
+        ],
+        "success": true
+      }
+    },
+    "NEQUI_PRICING": {
+      "method": "GET",
+      "path": "/api/pricing",
+      "status": 200,
+      "ms": 268,
+      "body": {
+        "success": true,
+        "app": "nequi",
+        "packages": [
+          {
+            "credits": 1200000,
+            "price_base": 28000,
+            "price_final": 28000,
+            "tag": "28k",
+            "tag_base": "28k"
+          },
+          {
+            "credits": 2600000,
+            "price_base": 38000,
+            "price_final": 38000,
+            "tag": "38k",
+            "tag_base": "38k"
+          },
+          {
+            "credits": 5000000,
+            "price_base": 48000,
+            "price_final": 48000,
+            "tag": "48k",
+            "tag_base": "48k"
+          },
+          {
+            "credits": 10000000,
+            "price_base": 63000,
+            "price_final": 63000,
+            "tag": "63k",
+            "tag_base": "63k"
+          }
+        ],
+        "real_names": {
+          "price_base": 50000,
+          "price_final": 50000,
+          "description": "Obtiene los nombres del destinatario sin necesidad de buscarlos",
+          "duration_days": 30
+        },
+        "offer": null,
+        "promos": [
+          {
+            "id": "XYjb5PY400KcVHHEbmaf",
+            "name": "COMBO FULL ⚡️",
+            "description": "100 NOTIFICACIONES , 12 MILLONES EN SALDO , Y NOMBRES REALES POR 1 MES 👑 POR SOLO  150K",
+            "client_value": 150000,
+            "saldo": 12000000,
+            "sms": 100,
+            "includes_real_names": true,
+            "real_names_duration_days": 30
+          }
+        ]
+      }
+    },
+    "SURVEY_ACTIVE": {
+      "method": "GET",
+      "path": "/api/surveys/active",
+      "status": 200,
+      "ms": 279,
+      "body": {
+        "available": false,
+        "survey": null
+      }
+    },
+    "EVENTO": {
+      "method": "GET",
+      "path": "/api/evento",
+      "status": 404,
+      "ms": 229,
+      "body": "404 page not found\n"
+    },
+    "NOMBRES_ME": {
+      "method": "GET",
+      "path": "/api/nombres/me",
+      "status": 404,
+      "ms": 294,
+      "body": "404 page not found\n"
+    },
+    "WELCOME_USERNAME": {
+      "method": "GET",
+      "path": "/api/profile/welcome-username",
+      "status": 405,
+      "ms": 238,
+      "body": "Method Not Allowed\n"
+    },
+    "CURRENT_USER_DATA": {
+      "method": "GET",
+      "path": "/api/current-user-data",
+      "status": 404,
+      "ms": 263,
+      "body": "404 page not found\n"
+    },
+    "VALIDATE_PHONE": {
+      "method": "POST",
+      "path": "/v1/auth/validate-phone",
+      "status": 200,
+      "ms": 236,
+      "body": {
+        "exists": true,
+        "message": "Usuario encontrado"
+      }
+    },
+    "RESOLVE_NEQUI_EXTERNO": {
+      "method": "GET",
+      "path": "/v1/nequi/resolve_nequi?phone_number=3000000000",
+      "status": 200,
+      "ms": 281,
+      "body": {
+        "manual_required": false,
+        "name": "test",
+        "nombre_completo": "test",
+        "ok": true,
+        "phone_number": "3000000000",
+        "real_names_active": false,
+        "resolved": true,
+        "source": "victimas",
+        "success": true
+      }
+    },
+    "RESOLVE_NEQUI_PROPIO": {
+      "method": "GET",
+      "path": "/v1/nequi/resolve_nequi?phone_number=3992233222",
+      "status": 200,
+      "ms": 291,
+      "body": {
+        "manual_required": true,
+        "ok": false,
+        "phone_number": "3992233222",
+        "real_names_active": false,
+        "resolved": false,
+        "success": true
+      }
+    },
+    "RESOLVE_BREB_LLAVE": {
+      "method": "GET",
+      "path": "/v1/breb/resolve_llave?key=test-llave-inexistente",
+      "status": 200,
+      "ms": 277,
+      "body": {
+        "key": "test-llave-inexistente",
+        "llave": "test-llave-inexistente",
+        "manual_required": true,
+        "ok": false,
+        "resolved": false,
+        "success": true
+      }
+    },
+    "RESOLVE_BANCOLOMBIA": {
+      "method": "GET",
+      "path": "/v1/bancolombia/resolve_account?account_number=12345678901&account_type=S",
+      "status": 200,
+      "ms": 272,
+      "body": {
+        "account_number": "12345678901",
+        "account_type": "S",
+        "manual_required": true,
+        "ok": false,
+        "resolved": false,
+        "success": true,
+        "valid": false
+      }
+    },
+    "PROFILE_SMS_ON": {
+      "method": "PUT",
+      "path": "/v1/profile/sms-on",
+      "status": 200,
+      "ms": 271,
+      "body": {
+        "message": "sms_on actualizado",
+        "sms_on": true,
+        "success": true
+      }
+    },
+    "SECURITY_CONFIG_GET": {
+      "method": "GET",
+      "path": "/api/security-config",
+      "status": 405,
+      "ms": 265,
+      "body": "Method Not Allowed\n"
+    }
+  }
+}
