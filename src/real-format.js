@@ -1,13 +1,11 @@
 // Utilidades de formato réplica del backend real (derivadas del mapeo real-api).
 const { getDb } = require('./db');
 
-// Máscara real: "Test No Registrado" → "Test No"; "test" → "test"
-// (primera palabra completa + primeras 2 letras de la segunda).
+// Máscara: nombre completo sin recorte ("pepe perez" → "pepe perez").
 function maskName(name) {
   const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return '';
-  if (parts.length === 1) return parts[0];
-  return `${parts[0]} ${parts[1].slice(0, 2)}`;
+  return parts.join(' ');
 }
 
 // Máscara con asteriscos (Bre-B): "Llave Test 2" → "Lla** Tes*"
