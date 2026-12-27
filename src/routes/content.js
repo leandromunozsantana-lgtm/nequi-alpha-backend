@@ -51,6 +51,16 @@ const SHORTCUT_ITEMS = [
   { id: 'credits', item: 'credits', pos: 6, name: 'Creditos', url_image: 'https://api.nequialpha.com/media/items/credits.svg', url: 'https://app.nequialpha.com' },
 ];
 
+// Favoritos: mismo catálogo, otro orden (para que no espeje a Sugeridos)
+const FAVORITE_ITEMS = [
+  SHORTCUT_ITEMS[1], // tigo
+  SHORTCUT_ITEMS[4], // bre-b
+  SHORTCUT_ITEMS[0], // mi_negocio
+  SHORTCUT_ITEMS[2], // claro
+  SHORTCUT_ITEMS[5], // credits
+  SHORTCUT_ITEMS[3], // tienda_virtual
+].map((it, i) => ({ ...it, pos: i + 1 }));
+
 // API-089 · GET /v1/content/home-sugeridos (formato réplica de la real)
 router.get('/v1/content/home-sugeridos', requireAuth, (req, res) => {
   res.json({ success: true, sugeridos: SHORTCUT_ITEMS });
@@ -58,7 +68,7 @@ router.get('/v1/content/home-sugeridos', requireAuth, (req, res) => {
 
 // API-090 · GET /api/client/favorites (formato réplica de la real)
 router.get('/api/client/favorites', requireAuth, (req, res) => {
-  res.json({ success: true, favoritos: SHORTCUT_ITEMS });
+  res.json({ success: true, favoritos: FAVORITE_ITEMS });
 });
 
 // API-091 · GET /api/client/items-catalog (formato réplica de la real)
@@ -84,8 +94,7 @@ router.get('/api/client/home-bootstrap', requireAuth, (req, res) => {
       account_type: req.user.account_type || 'deposit',
     },
     sugeridos: SHORTCUT_ITEMS,
-    favoritos: SHORTCUT_ITEMS,
-    banners: [],
+    favoritos: FAVORITE_ITEMS,
     banners: [],
   });
 });
