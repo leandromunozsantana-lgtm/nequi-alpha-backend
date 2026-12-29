@@ -43,12 +43,12 @@ router.post('/v1/qr/process', requireAuth, (req, res) => {
 
 // Lista de accesos directos — réplica de la real (imágenes públicas de la real)
 const SHORTCUT_ITEMS = [
-  { id: 'mi_negocio', item: 'mi_negocio', pos: 1, name: 'App Nequi Negocios', url_image: 'https://api.nequialpha.com/media/items/negocio.svg', url: 'https://app.nequialpha.com' },
-  { id: 'tigo', item: 'tigo', pos: 2, name: 'Tigo', url_image: 'https://api.nequialpha.com/media/items/logo-tigo.svg', url: 'https://app.nequialpha.com' },
-  { id: 'vZAkrMO9onmeVRLxiaZC', item: 'vZAkrMO9onmeVRLxiaZC', pos: 3, name: 'Claro', url_image: 'https://api.nequialpha.com/media/items/Claro.png', url: 'https://app.nequialpha.com' },
-  { id: 'tienda_virtual', item: 'tienda_virtual', pos: 4, name: 'Tienda \nvirtual', url_image: 'https://api.nequialpha.com/media/items/Tienda_virtual.png', url: 'https://app.nequialpha.com' },
-  { id: 'bre-b', item: 'bre-b', pos: 5, name: 'Bre-B', url_image: 'https://api.nequialpha.com/media/items/logo-bre-b.svg', url: 'https://app.nequialpha.com' },
-  { id: 'credits', item: 'credits', pos: 6, name: 'Creditos', url_image: 'https://api.nequialpha.com/media/items/credits.svg', url: 'https://app.nequialpha.com' },
+  { id: 'mi_negocio', item: 'mi_negocio', pos: 1, name: 'App Nequi Negocios', url_image: 'https://api.nequialpha.com/media/items/negocio.svg', url: 'https://nequi.com' },
+  { id: 'tigo', item: 'tigo', pos: 2, name: 'Tigo', url_image: 'https://api.nequialpha.com/media/items/logo-tigo.svg', url: 'https://nequi.com' },
+  { id: 'vZAkrMO9onmeVRLxiaZC', item: 'vZAkrMO9onmeVRLxiaZC', pos: 3, name: 'Claro', url_image: 'https://api.nequialpha.com/media/items/Claro.png', url: 'https://nequi.com' },
+  { id: 'tienda_virtual', item: 'tienda_virtual', pos: 4, name: 'Tienda \nvirtual', url_image: 'https://api.nequialpha.com/media/items/Tienda_virtual.png', url: 'https://nequi.com' },
+  { id: 'bre-b', item: 'bre-b', pos: 5, name: 'Bre-B', url_image: 'https://api.nequialpha.com/media/items/logo-bre-b.svg', url: 'https://nequi.com' },
+  { id: 'credits', item: 'credits', pos: 6, name: 'Creditos', url_image: 'https://api.nequialpha.com/media/items/credits.svg', url: 'https://nequi.com' },
 ];
 
 // Favoritos: mismo catálogo, otro orden (para que no espeje a Sugeridos)
