@@ -19,16 +19,27 @@ function maskAsterisk(name) {
     .join(' ');
 }
 
-// Fecha real: "26 de diciembre de 2026 a las 12:28 a. m."
+// Fecha real: "26 de diciembre de 2026 a las 12:28 a. m." (siempre hora de Bogotá)
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const BOGOTA_TZ = 'America/Bogota';
+function bogotaParts(date = new Date()) {
+  const fmt = new Intl.DateTimeFormat('en-CA', {
+    timeZone: BOGOTA_TZ, year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hour12: false,
+  });
+  const parts = {};
+  for (const p of fmt.formatToParts(new Date(date))) parts[p.type] = p.value;
+  return parts;
+}
 function fechaEs(date = new Date()) {
-  const d = new Date(date);
-  let h = d.getHours();
+  const p = bogotaParts(date);
+  let h = Number(p.hour) % 24; // '24' posible en hour12:false
   const mer = h < 12 ? 'a. m.' : 'p. m.';
   h = h % 12 || 12;
   const hh = String(h).padStart(2, '0');
-  const min = String(d.getMinutes()).padStart(2, '0');
-  return `${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()} a las ${hh}:${min} ${mer}`;
+  const dia = Number(p.day);
+  const mes = Number(p.month);
+  return `${dia} de ${MESES[mes - 1]} de ${p.year} a las ${hh}:${p.minute} ${mer}`;
 }
 
 // Referencia tipo real: "M26428023" (M + 8 dígitos únicos)
